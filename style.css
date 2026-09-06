@@ -50,27 +50,39 @@ header{background:var(--card);box-shadow:0 1px 4px rgba(16,24,40,0.06);}
 
 section{max-width:1000px;margin:28px auto;padding:0 18px}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
-.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
-.video-item{background:var(--card);border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(16,24,40,0.04)}
-.video-item iframe{width:100%;height:240px;display:block;border:none}
 .project{background:var(--card);border-radius:8px;padding:12px;box-shadow:0 1px 3px rgba(16,24,40,0.04)}
 .project img{width:100%;height:140px;object-fit:cover;border-radius:6px}
-.book-project .project img{height:auto}
-.book{background:#f8f3e6;border:1px solid rgba(0,0,0,0.08);border-radius:10px;box-shadow:0 10px 25px rgba(0,0,0,0.08);padding:12px}
-.book-cover{margin-bottom:10px;}
-.book-pages{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.book .page{background:#ffffff;border-radius:8px;overflow:hidden;border:1px solid rgba(0,0,0,0.1);}
-.book .page img{height:170px;object-fit:cover;display:block;width:100%}
+.sketchbook-card{min-width:0}
+.book-cover{margin-bottom:10px}
+.book-pages{display:flex;flex-wrap:wrap;gap:10px}
+.book .page img{height:190px;object-fit:cover;display:block;width:100%}
+.book-project{flex:1 1 560px;padding:18px}
+#character-design .gallery{display:flex;flex-wrap:wrap;gap:16px}
+#character-design .sketchbook-collection{flex:1 1 100%;display:flex;flex-direction:column;gap:32px;padding:22px;background:rgba(30,41,91,0.8);box-shadow:0 4px 12px rgba(16,24,40,0.12)}
+#character-design .book-project,
+#character-design .sketch-gallery{flex:0 0 auto;background:transparent;box-shadow:none;padding:0}
+#character-design .book{display:flex;gap:16px;align-items:stretch}
+#character-design .book-cover{flex:0 1 34%;margin:0}
+#character-design .book-pages{flex:1 1 60%;flex-wrap:nowrap}
+#character-design .book-pages .page{flex:1 1 0;min-width:0}
+#character-design .sketch-gallery{display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start}
+#character-design .sketch-gallery{border-top:1px solid rgba(255,255,255,0.2);padding-top:24px}
+#character-design .sketch-item{flex:1 1 calc(25% - 20px);min-width:0}
+#character-design .sketch-item a{display:block;background:#ffffff;border-radius:8px;padding:6px}
+#character-design .sketch-item img{width:100%;height:190px;object-fit:cover;display:block;border-radius:4px}
+#character-design .sketch-gallery h3{flex-basis:100%}
 .book-project h3{margin:10px 0 6px;font-size:1rem;color:var(--title-color)}
 .project h3{margin:10px 0 6px;font-size:1rem}
 .project p{margin:0;color:var(--muted)}
+.info-card{max-width:620px}
+.contact-link{display:inline-block;margin-top:10px;color:var(--title-color);font-weight:600}
 
 footer{text-align:center;padding:24px 18px;color:var(--muted)}
 
-.lightbox{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.75);padding:20px;z-index:9999}
+.lightbox{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.75);padding:12px;z-index:9999}
 .lightbox.hidden{display:none}
-.lightbox-content{position:relative;max-width:90%;max-height:90%;}
-.lightbox-image{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,0.4)}
+.lightbox-content{position:relative;max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);}
+.lightbox-image{width:auto;max-width:calc(100vw - 24px);height:auto;max-height:calc(100vh - 24px);object-fit:contain;display:block;border-radius:8px;box-shadow:0 8px 30px rgba(0,0,0,0.4)}
 .lightbox-close{position:absolute;top:-10px;right:-10px;width:36px;height:36px;border:none;border-radius:50%;background:#ffffff;color:#000000;font-size:24px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.2)}
 
 @media (max-width:520px){
@@ -78,4 +90,9 @@ footer{text-align:center;padding:24px 18px;color:var(--muted)}
 	.logo{width:56px;height:56px}
 	.nav-links{gap:8px;font-size:0.95rem}
 	.header-hero-img{height:180px}
+	#character-design .book{display:block}
+	#character-design .book-cover{margin-bottom:12px}
+	#character-design .book-pages .page{flex-basis:100%}
+	#character-design .sketch-item{flex-basis:100%}
+	#character-design .sketch-gallery{border-top:none;padding-top:0}
 }
